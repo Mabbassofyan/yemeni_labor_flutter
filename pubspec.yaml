@@ -1,0 +1,11 @@
+name: yemeni_labor_app
+description: Arabic RTL Yemeni labor law Flutter prototype
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  uses-material-design: true
