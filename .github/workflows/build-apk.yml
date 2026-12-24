@@ -8,40 +8,87 @@ on:
 
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Download repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Step 2: Install Java
       - name: Install Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
+      # Step 3: Install Flutter
       - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
 
+      # Step 4: Verify original app code
+      - name: Verify Yemeni Labour Law app
+        run: |
+          if [ ! -f lib/main.dart ]; then
+            echo "ERROR: lib/main.dart is missing!"
+            exit 1
+          fi
+
+          if ! grep -q "class LaborApp" lib/main.dart; then
+            echo "ERROR: Yemeni Labour Law app code not found!"
+            exit 1
+          fi
+
+          echo "Yemeni Labour Law app verified successfully!"
+
+      # Step 5: Generate Android project
       - name: Generate Android project
-        run: flutter create --platforms=android --project-name yemeni_labor_app .
-       - name: Verify Yemeni Labour Law app
-  run: |
-    grep -q "class LaborApp" lib/main.dart || {
-      echo "ERROR: Yemeni Labour Law app code is missing!"
-      exit 1
-    }
+        run: |
+          flutter create \
+            --platforms=android \
+            --project-name yemeni_labor_app \
+            .
+
+      # Step 6: Verify app code was preserved
+      - name: Verify app after Android generation
+        run: |
+          grep -q "class LaborApp" lib/main.dart || {
+            echo "ERROR: App code was replaced!"
+            exit 1
+          }
+
+          echo "Original Flutter app code preserved!"
+
+      # Step 7: Install Flutter dependencies
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build APK
+      # Step 8: Check Flutter environment
+      - name: Flutter version
+        run: flutter --version
+
+      # Step 9: Build Android APK
+      - name: Build release APK
         run: flutter build apk --release
 
+      # Step 10: Verify APK exists
+      - name: Verify APK
+        run: |
+          if [ ! -f build/app/outputs/flutter-apk/app-release.apk ]; then
+            echo "ERROR: APK was not generated!"
+            exit 1
+          fi
+
+          echo "APK generated successfully!"
+
+      # Step 11: Upload APK
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Yemeni-Labour-Law-APK
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+          retention-days: 30
