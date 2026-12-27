@@ -82,6 +82,7 @@ class SettingsPage extends StatelessWidget {
 }
 
 class Contract {
+  Contract();
   String name = '';
   DateTime start = DateTime.now();
   DateTime? end;
