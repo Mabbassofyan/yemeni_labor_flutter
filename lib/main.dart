@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'law_page.dart';
 import 'huqooqi_extras.dart';
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() => runApp(const LaborApp());
 
@@ -84,8 +86,38 @@ class Contract {
   DateTime start = DateTime.now();
   DateTime? end;
   bool fixed = false;
-  double base = 0, housing = 0, transport = 0, other = 0;
+
+  double base = 0;
+  double housing = 0;
+  double transport = 0;
+  double other = 0;
+
   double get total => base + housing + transport + other;
+
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'start': start.toIso8601String(),
+    'end': end?.toIso8601String(),
+    'fixed': fixed,
+    'base': base,
+    'housing': housing,
+    'transport': transport,
+    'other': other,
+  };
+
+  factory Contract.fromJson(Map<String, dynamic> json) {
+    return Contract()
+      ..name = json['name'] ?? ''
+      ..start = DateTime.parse(json['start'])
+      ..end = json['end'] == null
+          ? null
+          : DateTime.parse(json['end'])
+      ..fixed = json['fixed'] ?? false
+      ..base = (json['base'] as num).toDouble()
+      ..housing = (json['housing'] as num).toDouble()
+      ..transport = (json['transport'] as num).toDouble()
+      ..other = (json['other'] as num).toDouble();
+  }
 }
 
 class ReportLine {
@@ -123,14 +155,61 @@ class _HomeState extends State<Home> {
   final contracts = <Contract>[];
   final reports = <LaborReport>[];
 
-  Future<void> addContract() async {
-    final contract = await Navigator.push<Contract>(
-      context,
-      MaterialPageRoute(builder: (_) => const ContractWizard()),
+  @override
+void initState() {
+  super.initState();
+  loadContracts();
+}
+
+Future<void> loadContracts() async {
+  final prefs = await SharedPreferences.getInstance();
+
+  final saved = prefs.getString('saved_contracts');
+
+  if (saved == null) return;
+
+  final List<dynamic> decoded = jsonDecode(saved);
+
+  if (!mounted) return;
+
+  setState(() {
+    contracts.clear();
+
+    contracts.addAll(
+      decoded.map(
+        (item) => Contract.fromJson(
+          Map<String, dynamic>.from(item),
+        ),
+      ),
     );
-    if (!mounted) return;
-    if (contract != null) setState(() => contracts.add(contract));
-  }
+  });
+}
+
+Future<void> saveContracts() async {
+  final prefs = await SharedPreferences.getInstance();
+
+  final encoded = jsonEncode(
+    contracts.map((contract) => contract.toJson()).toList(),
+  );
+
+  await prefs.setString('saved_contracts', encoded);
+}
+  Future<void> addContract() async {
+  final contract = await Navigator.push<Contract>(
+    context,
+    MaterialPageRoute(
+      builder: (_) => const ContractWizard(),
+    ),
+  );
+
+  if (!mounted || contract == null) return;
+
+  setState(() {
+    contracts.add(contract);
+  });
+
+  await saveContracts();
+}
 
   Future<void> openCase(CalcCase selected) async {
     final report = await Navigator.push<LaborReport>(
@@ -743,7 +822,7 @@ class WalletPage extends StatelessWidget {
             label: const Text('إضافة عقد'),
           ),
           const SizedBox(height: 10),
-          const Text('العقود والتقارير محفوظة في الذاكرة مؤقتاً، وتختفي بعد إعادة تشغيل التطبيق.'),
+          const Text('يتم حفظ العقود محلياً على جهازك حتى بعد إغلاق التطبيق.',),
         ],
       );
 }
@@ -902,7 +981,7 @@ class _ContractWizardState extends State<ContractWizard> {
                 Text('نوع العقد: ${contract.fixed ? 'محدد' : 'غير محدد'}'),
                 Text('إجمالي الأجر المدخل: ${money(contract.total)}'),
                 const SizedBox(height: 12),
-                const Text('الحفظ مؤقت داخل جلسة التطبيق الحالية.'),
+                const Text('سيتم حفظ العقد محلياً على جهازك.'),
               ],
               const SizedBox(height: 24),
               FilledButton(
