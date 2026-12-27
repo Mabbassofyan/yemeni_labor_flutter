@@ -172,7 +172,7 @@ class HuqooqiAboutPage extends StatelessWidget {
                 ),
 
                 const SelectableText(
-                  '+967 771 853 800',
+                  '',
                 ),
 
                 const SizedBox(height: 10),
@@ -236,7 +236,7 @@ class HuqooqiAboutPage extends StatelessWidget {
         const SizedBox(height: 10),
 
         Text(
-          'Visual in this file was generated with Microsoft Copilot.',
+          '',
           style: TextStyle(
             fontSize: 11,
             color: colors.onSurfaceVariant,
