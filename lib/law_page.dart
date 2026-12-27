@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'huqooqi_extras.dart';
 
 const green = Color(0xFF0B3D2E);
 
@@ -207,24 +208,6 @@ class _LawPageState extends State<LawPage> {
       const SizedBox(height: 12),
       TextField(decoration: const InputDecoration(prefixIcon: Icon(Icons.search), labelText: 'ابحث برقم المادة أو موضوعها', border: OutlineInputBorder()), onChanged: (v) => setState(() => query = v)),
 const SizedBox(height: 16),
-
-const Text(
-  'المواد القانونية المهمة',
-  style: TextStyle(
-    fontSize: 21,
-    fontWeight: FontWeight.bold,
-  ),
-),
-
-const SizedBox(height: 12),
-
-...huqooqiFeaturedArticles.map(
-  (article) => HuqooqiFeaturedLaw(
-    number: article.$1,
-    title: article.$2,
-    details: article.$3,
-  ),
-),
       const SizedBox(height: 14),
       const Text('مواد مهمة لحساب المستحقات', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
       const SizedBox(height: 8),
