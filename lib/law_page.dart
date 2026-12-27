@@ -206,6 +206,25 @@ class _LawPageState extends State<LawPage> {
       const Text('قانون العمل اليمني رقم (5) لسنة 1995 وتعديلاته', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: green)),
       const SizedBox(height: 12),
       TextField(decoration: const InputDecoration(prefixIcon: Icon(Icons.search), labelText: 'ابحث برقم المادة أو موضوعها', border: OutlineInputBorder()), onChanged: (v) => setState(() => query = v)),
+const SizedBox(height: 16),
+
+const Text(
+  'المواد القانونية المهمة',
+  style: TextStyle(
+    fontSize: 21,
+    fontWeight: FontWeight.bold,
+  ),
+),
+
+const SizedBox(height: 12),
+
+...huqooqiFeaturedArticles.map(
+  (article) => HuqooqiFeaturedLaw(
+    number: article.$1,
+    title: article.$2,
+    details: article.$3,
+  ),
+),
       const SizedBox(height: 14),
       const Text('مواد مهمة لحساب المستحقات', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
       const SizedBox(height: 8),
