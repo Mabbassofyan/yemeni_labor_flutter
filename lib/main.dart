@@ -452,7 +452,11 @@ class WalletPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(14), children: [
     const Text('تقارير', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
-    if (reports.isEmpty) const Card(child: ListTile(title: Text('لا توجد تقارير بعد'), subtitle: Text('استخدم الحاسبات الذكية لإنشاء تقرير'))),
+     if (reports.isEmpty)
+            const Card(child: ListTile(
+              title: Text('لا توجد تقارير بعد'),
+              subtitle: Text('استخدم الحاسبات الذكية لإنشاء تقرير'),
+            )),
     ...reports.reversed.map((r) => Card(child: ListTile(
       leading: const Icon(Icons.description), title: Text(r.caseName),
       subtitle: Text('${r.employee} • ${date(r.created)}'), trailing: const Icon(Icons.chevron_left),
