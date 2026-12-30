@@ -62,7 +62,7 @@ class SettingsPage extends StatelessWidget {
         title: const Text('الوضع الداكن'),
         subtitle: Text(darkMode ? 'الوضع الداكن مفعّل' : 'الوضع الفاتح مفعّل'),
         value: darkMode, onChanged: onDarkModeChanged)),
-      const Padding(padding: EdgeInsets.all(12), child: Text('يتم حفظ اختيار المظهر حتى بعد إغلاق التطبيق.')),
+      const Padding(padding: EdgeInsets.all(12), child: Text('')),
     ]),
   );
 }
@@ -466,7 +466,7 @@ class WalletPage extends StatelessWidget {
       trailing: Text(money(c.total))))),
     FilledButton.icon(onPressed: onAdd, icon: const Icon(Icons.add), label: const Text('إضافة عقد')),
     const SizedBox(height: 10),
-    const Text('يتم حفظ العقود والتقارير محلياً على جهازك حتى بعد إغلاق التطبيق.'),
+    const Text(''),
   ]);
 }
 class ContractWizard extends StatefulWidget {
