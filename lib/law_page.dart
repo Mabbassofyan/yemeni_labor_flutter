@@ -5,7 +5,7 @@ import 'huqooqi_extras.dart';
 const purple = Color(0xFF390052);
 const gold = Color(0xFFFFD23F);
 const green = purple;
-const green1 = gold;
+
 class FeaturedLaw {
   final String number, title, chapter, detail;
   final String calculator;
@@ -206,8 +206,8 @@ class _LawPageState extends State<LawPage> {
     final featured = featuredLaws.where((a) => a.number.contains(query) || a.title.contains(query) || a.detail.contains(query));
     final regular = articles.where((a) => !featuredLaws.any((f) => f.number == a.$1) && (a.$1.contains(query) || a.$2.contains(query)));
     return ListView(padding: const EdgeInsets.all(16), children: [
-      const Text('قانون العمل اليمني رقم (5) لسنة 1995 وتعديلاته', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: green1)),
-      const SizedBox(height: 12),
+      const Text('قانون العمل اليمني رقم (5) لسنة 1995 وتعديلاته', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 8),
       TextField(decoration: const InputDecoration(prefixIcon: Icon(Icons.search), labelText: 'ابحث برقم المادة أو موضوعها', border: OutlineInputBorder()), onChanged: (v) => setState(() => query = v)),
 const SizedBox(height: 16),
       const SizedBox(height: 14),
