@@ -66,15 +66,19 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # Step 8: Check Flutter environment
+      # Step 8: Generate launcher icons
+      - name: Generate launcher icons
+        run: flutter pub run flutter_launcher_icons -f flutter_launcher_icons.yaml
+
+      # Step 9: Check Flutter environment
       - name: Flutter version
         run: flutter --version
 
-      # Step 9: Build Android APK
+      # Step 10: Build Android APK
       - name: Build release APK
         run: flutter build apk --release
 
-      # Step 10: Verify APK exists
+      # Step 11: Verify APK exists
       - name: Verify APK
         run: |
           if [ ! -f build/app/outputs/flutter-apk/app-release.apk ]; then
@@ -84,7 +88,7 @@ jobs:
 
           echo "APK generated successfully!"
 
-      # Step 11: Upload APK
+      # Step 12: Upload APK
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
