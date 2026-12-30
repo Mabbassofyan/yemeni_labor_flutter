@@ -15,13 +15,7 @@ jobs:
       # Step 1: Download repository
       - name: Checkout repository
         uses: actions/checkout@v5
-
-      # Step 1.1: Change Android app name in manifest
-      - name: Update AndroidManifest app name to Huqooqi Yemen
-        run: |
-          sed -i 's/android:label="[^"]*"/android:label="Huqooqi Yemen"/' android/app/src/main/AndroidManifest.xml
-          echo "AndroidManifest updated with new app name: Huqooqi Yemen"
-          
+         
       # Step 2: Install Java
       - name: Install Java
         uses: actions/setup-java@v5
@@ -58,6 +52,12 @@ jobs:
             --project-name yemeni_labor_app \
             .
 
+      # Step 1.1: Change Android app name in manifest
+      - name: Update AndroidManifest app name to Huqooqi Yemen
+        run: |
+          sed -i 's/android:label="[^"]*"/android:label="Huqooqi Yemen"/' android/app/src/main/AndroidManifest.xml
+          echo "AndroidManifest updated with new app name: Huqooqi Yemen"
+          
       # Step 6: Verify app code was preserved
       - name: Verify app after Android generation
         run: |
@@ -79,7 +79,7 @@ jobs:
       # Step 9: Check Flutter environment
       - name: Flutter version
         run: flutter --version
-
+      
       # Step 10: Build Android APK
       - name: Build release APK
         run: flutter build apk --release
