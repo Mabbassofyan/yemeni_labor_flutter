@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'huqooqi_extras.dart';
 
-const green = Color(0xFF0B3D2E);
+const purple = Color(0xFF390052);
+const gold = Color(0xFFFFD23F);
+const green = purple;
 
 class FeaturedLaw {
   final String number, title, chapter, detail;
