@@ -71,20 +71,38 @@ class Contract {
   DateTime start = DateTime.now();
   DateTime? end;
   bool fixed = false;
-  double base = 0, housing = 0, transport = 0, other = 0;
+
+  double base = 0;
+  double housing = 0;
+  double transport = 0;
+  double other = 0;
+
   double get total => base + housing + transport + other;
-  Map<String, dynamic> toJson() => {'name': name, 'start': start.toIso8601String(),
-    'end': end?.toIso8601String(), 'fixed': fixed, 'base': base,
-    'housing': housing, 'transport': transport, 'other': other};
-  factory Contract.fromJson(Map<String, dynamic> j) => Contract()
-    ..name = j['name'] as String? ?? ''
-    ..start = DateTime.parse(j['start'] as String)
-    ..end = j['end'] == null ? null : DateTime.parse(j['end'] as String)
-    ..fixed = j['fixed'] as bool? ?? false
-    ..base = (j['base'] as num).toDouble()
-    ..housing = (j['housing'] as num).toDouble()
-    ..transport = (j['transport'] as num).toDouble()
-    ..other = (j['other'] as num).toDouble();
+
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'start': start.toIso8601String(),
+    'end': end?.toIso8601String(),
+    'fixed': fixed,
+    'base': base,
+    'housing': housing,
+    'transport': transport,
+    'other': other,
+  };
+
+  factory Contract.fromJson(Map<String, dynamic> json) {
+    return Contract()
+      ..name = json['name'] ?? ''
+      ..start = DateTime.parse(json['start'])
+      ..end = json['end'] == null
+          ? null
+          : DateTime.parse(json['end'])
+      ..fixed = json['fixed'] ?? false
+      ..base = (json['base'] as num).toDouble()
+      ..housing = (json['housing'] as num).toDouble()
+      ..transport = (json['transport'] as num).toDouble()
+      ..other = (json['other'] as num).toDouble();
+  }
 }
 class ReportLine {
   final String name, article, explanation;
@@ -472,7 +490,6 @@ class WalletPage extends StatelessWidget {
       title: Text(c.name.isEmpty ? 'عقد عمل' : c.name),
       subtitle: Text('من ${date(c.start)} • ${c.fixed ? 'محدد المدة' : 'غير محدد المدة'}'),
       trailing: Text(money(c.total)),
-                  ),
                 ),
               )),
     FilledButton.icon(onPressed: onAdd, icon: const Icon(Icons.add), label: const Text('إضافة عقد')),
