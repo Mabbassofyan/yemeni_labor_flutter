@@ -76,7 +76,7 @@ class Contract {
   double housing = 0;
   double transport = 0;
   double other = 0;
-
+  Contract();
   double get total => base + housing + transport + other;
 
   Map<String, dynamic> toJson() => {
