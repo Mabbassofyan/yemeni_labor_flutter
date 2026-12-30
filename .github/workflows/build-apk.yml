@@ -15,28 +15,28 @@ jobs:
       # Step 1: Download repository
       - name: Checkout repository
         uses: actions/checkout@v5
-        
+
       # Step 1.1: Change Android app name in manifest
       - name: Update AndroidManifest app name to Huqooqi Yemen
       run: |
         sed -i 's/android:label="[^"]*"/android:label="Huqooqi Yemen"/' android/app/src/main/AndroidManifest.xml
         echo "AndroidManifest updated with new app name: Huqooqi Yemen"
-        
+
       # Step 2: Install Java
-      - name: Install Java
+          - name: Install Java
         uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
       # Step 3: Install Flutter
-      - name: Install Flutter
+              - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
 
       # Step 4: Verify original app code
-      - name: Verify Yemeni Labour Law app
+              - name: Verify Yemeni Labour Law app
         run: |
           if [ ! -f lib/main.dart ]; then
             echo "ERROR: lib/main.dart is missing!"
@@ -51,7 +51,7 @@ jobs:
           echo "Yemeni Labour Law app verified successfully!"
 
       # Step 5: Generate Android project
-      - name: Generate Android project
+              - name: Generate Android project
         run: |
           flutter create \
             --platforms=android \
@@ -59,7 +59,7 @@ jobs:
             .
 
       # Step 6: Verify app code was preserved
-      - name: Verify app after Android generation
+              - name: Verify app after Android generation
         run: |
           grep -q "class LaborApp" lib/main.dart || {
             echo "ERROR: App code was replaced!"
@@ -69,23 +69,23 @@ jobs:
           echo "Original Flutter app code preserved!"
 
       # Step 7: Install Flutter dependencies
-      - name: Install dependencies
+          - name: Install dependencies
         run: flutter pub get
 
       # Step 8: Generate launcher icons
-      - name: Generate launcher icons
+          - name: Generate launcher icons
         run: flutter pub run flutter_launcher_icons -f flutter_launcher_icons.yaml
 
       # Step 9: Check Flutter environment
-      - name: Flutter version
+          - name: Flutter version
         run: flutter --version
 
       # Step 10: Build Android APK
-      - name: Build release APK
+          - name: Build release APK
         run: flutter build apk --release
 
       # Step 11: Verify APK exists
-      - name: Verify APK
+            - name: Verify APK
         run: |
           if [ ! -f build/app/outputs/flutter-apk/app-release.apk ]; then
             echo "ERROR: APK was not generated!"
@@ -95,7 +95,7 @@ jobs:
           echo "APK generated successfully!"
 
       # Step 12: Upload APK
-      - name: Upload APK
+            - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
           name: Yemeni-Labour-Law-APK
